@@ -302,15 +302,8 @@ button {
 }
 .split-content {
     padding-inline: 1rem;
+    text-align: center;
 }
-
-
-#location .eyebrow {
-    color: var(--color-text);
-
-    font-weight: 700;
-}
-
 
 .muted {
     color: var(--color-muted);
@@ -409,13 +402,6 @@ button {
     margin-inline: auto;
 
     text-align: center;
-}
-
-
-.section-rsvp .eyebrow {
-    color: var(--color-text);
-
-    font-weight: 600;
 }
 
 
@@ -1031,6 +1017,7 @@ textarea::placeholder {
     position: fixed;
     inset: 0;
     z-index: 1000;
+    --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1040,6 +1027,17 @@ textarea::placeholder {
         radial-gradient(circle at 50% 112%, rgba(77, 119, 117, .12), transparent 50%),
         #B8B5A8;
     transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.envelope-intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: var(--paper-noise);
+    opacity: .045;
+    mix-blend-mode: multiply;
 }
 
 .envelope-intro.is-opening {
@@ -1102,10 +1100,22 @@ textarea::placeholder {
     border: 1px solid #B5A58E;
     border-radius: 4px;
     box-shadow:
-        0 28px 38px rgba(54, 61, 54, .24),
-        0 10px 14px rgba(54, 61, 54, .14),
+        0 2px 4px rgba(0, 0, 0, .1),
+        0 20px 40px rgba(0, 0, 0, .15),
         0 2px 3px rgba(255, 255, 255, .22) inset,
         0 0 0 1px rgba(104, 88, 69, .08);
+}
+
+.envelope-back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--paper-noise);
+    opacity: .045;
+    mix-blend-mode: multiply;
 }
 
 .envelope-back,
@@ -1133,7 +1143,7 @@ textarea::placeholder {
     border-radius: 4px;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .28),
-        inset 0 -8px 14px rgba(95, 79, 61, .09),
+        inset 0 -8px 14px rgba(95, 79, 61, .05),
         inset 0 0 0 1px rgba(119, 99, 75, .12);
 }
 
@@ -1162,26 +1172,35 @@ textarea::placeholder {
     padding: 0.5rem;
 }
 
-.invitation-message {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: .65rem;
-    letter-spacing: .15em;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
 .invitation-monogram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     color: var(--color-text);
     font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 3.4vw, 2rem);
-    line-height: 1.1;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    font-weight: 400;
+    line-height: .82;
+}
+
+.invitation-monogram .invitation-name {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.invitation-monogram .invitation-ampersand {
+    display: block;
+    width: fit-content;
+    font-size: .48em;
+    line-height: 1;
+    margin: .15em auto;
 }
 
 .invitation-date {
     color: var(--color-muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-heading);
+    font-size: clamp(.9rem, 2.5vw, 1.1rem);
 }
 
 .envelope-pocket {
@@ -1196,7 +1215,6 @@ textarea::placeholder {
     inset: 0;
     background: linear-gradient(135deg, #FAF6EE 0%, #EFE7D8 72%, #DDD0BE 100%);
     clip-path: polygon(0 0, 50% 48%, 0 100%);
-    filter: drop-shadow(3px 1px 3px rgba(76, 65, 52, .1));
 }
 
 .flap-right {
@@ -1204,46 +1222,43 @@ textarea::placeholder {
     inset: 0;
     background: linear-gradient(-135deg, #FAF6EE 0%, #EFE7D8 72%, #DDD0BE 100%);
     clip-path: polygon(100% 0, 50% 48%, 100% 100%);
-    filter: drop-shadow(-3px 1px 3px rgba(76, 65, 52, .1));
 }
 
 .flap-bottom {
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, #EADFCF 0%, #F5EFE3 100%);
-    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-    filter: drop-shadow(0 -4px 5px rgba(92, 78, 64, .17));
+    clip-path: polygon(0 100%, 50% 47.5%, 100% 100%);
+}
+
+.flap-left::before,
+.flap-right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(255, 255, 255, .7);
+}
+
+.flap-left::before {
+    clip-path: polygon(0 0, 50% 48%, calc(50% - 1px) 48%, 0 1px);
+}
+
+.flap-right::before {
+    clip-path: polygon(100% 0, 50% 48%, calc(50% + 1px) 48%, 100% 1px);
 }
 
 .envelope-flap-top {
     position: absolute;
     inset: 0;
     z-index: 4;
-    background: linear-gradient(180deg, #FAF6EE 0%, #E8DCCB 100%);
+    background: linear-gradient(180deg, #FAF6EE 0%, #EFE4D4 100%);
     clip-path: polygon(0 0, 100% 0, 50% 60%);
     transform-origin: top center;
     transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
-    filter: drop-shadow(0 8px 9px rgba(92, 78, 64, .24));
-}
-
-.envelope-flap-edge {
-    position: absolute;
-    top: 0;
-    width: 1.5px;
-    height: 96%;
-    background: #AE987B;
-}
-
-.envelope-flap-edge-left {
-    left: 0;
-    transform-origin: top left;
-    transform: rotate(-52deg);
-}
-
-.envelope-flap-edge-right {
-    right: 0;
-    transform-origin: top right;
-    transform: rotate(52deg);
+    filter:
+        drop-shadow(0 2px 3px rgba(92, 78, 64, .08))
+        drop-shadow(0 6px 8px rgba(92, 78, 64, .04));
 }
 
 /* ISPREKIDANI ŠAVOVI PRATE OBLIK */
@@ -1263,7 +1278,23 @@ textarea::placeholder {
 .flap-right::after { clip-path: polygon(100% 0, 50% 48%, 100% 100%); }
 .flap-bottom::after { clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
 .envelope-flap-top::after {
-    display: none;
+    border: 0;
+    opacity: 1;
+    inset: 0;
+    background: linear-gradient(270deg, rgba(92, 78, 64, .2), rgba(92, 78, 64, .04));
+    clip-path: polygon(99.3% 0, 100% 0, 50% 60%, 49.3% 60%);
+    filter: blur(1px);
+}
+.envelope-flap-top::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 0;
+    opacity: 1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(92, 78, 64, .2), rgba(92, 78, 64, .04));
+    clip-path: polygon(0 0, .7% 0, 50.7% 60%, 50% 60%);
+    filter: blur(1px);
 }
 
 .envelope-flap-top {
@@ -1276,21 +1307,22 @@ textarea::placeholder {
     position: absolute;
     z-index: 5;
     left: 50%;
-    top: 52%;
+    top: 56%;
     transform: translate(-50%, -50%);
     width: 54px;
     height: 54px;
-    border-radius: 47% 53% 50% 48%;
+    border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
     display: flex;
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(circle at 32% 25%, rgba(235, 170, 153, .7), transparent 20%),
-        radial-gradient(circle at 38% 32%, #C98C86 0%, #A96765 64%, #895756 100%);
+        radial-gradient(circle at 28% 22%, rgba(255, 218, 198, .88), transparent 19%),
+        radial-gradient(circle at 36% 32%, #A52C3C 0%, #7D1829 58%, #4D0C19 100%);
     box-shadow:
-        0 7px 14px rgba(74, 60, 57, .28),
-        0 2px 3px rgba(255, 255, 255, .34) inset,
-        0 -2px 3px rgba(91, 47, 47, .22) inset;
+        0 7px 12px rgba(45, 24, 22, .2),
+        0 2px 3px rgba(52, 27, 24, .12),
+        0 2px 3px rgba(255, 231, 211, .48) inset,
+        0 -3px 5px rgba(48, 8, 17, .42) inset;
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -1299,7 +1331,7 @@ textarea::placeholder {
     position: absolute;
     inset: 5px;
     border: 1px dashed rgba(255, 240, 230, 0.46);
-    border-radius: 48% 52% 49% 51%;
+    border-radius: inherit;
     box-shadow: 0 0 0 1px rgba(116, 57, 57, .2) inset;
 }
 
@@ -1307,7 +1339,7 @@ textarea::placeholder {
     content: "";
     position: absolute;
     inset: 8px;
-    border-radius: 50%;
+    border-radius: inherit;
     box-shadow: 0 1px 2px rgba(255, 235, 222, .2) inset;
 }
 

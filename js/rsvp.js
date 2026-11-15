@@ -258,23 +258,6 @@ function addGuest() {
 
     updateAddButton();
 
-
-    const firstInput =
-        guestCard.querySelector(
-            'input[type="text"]'
-        );
-
-
-    if (firstInput) {
-
-        setTimeout(() => {
-
-            firstInput.focus();
-
-        }, 100);
-
-    }
-
 }
 
 

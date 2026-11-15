@@ -59,12 +59,10 @@ function initEnvelope() {
             const titleRect = heroTitle.getBoundingClientRect();
             const transitionPaper = paper.cloneNode(true);
             const transitionMonogram = transitionPaper.querySelector(".invitation-monogram");
-            const transitionMessage = transitionPaper.querySelector(".invitation-message");
             const transitionDate = transitionPaper.querySelector(".invitation-date");
 
             if (
                 !transitionMonogram ||
-                !transitionMessage ||
                 !transitionDate
             ) {
                 unlockPage();
@@ -184,7 +182,6 @@ function initEnvelope() {
 
             const sourceRects = [...sourceNameRects, sourceDateRect];
             const targetRects = [...targetNameRects, targetDateRect];
-            const textTargets = [...targetNameElements, heroDate];
             const cardStyle = getComputedStyle(transitionPaper);
             const borderLeft = parseFloat(cardStyle.borderLeftWidth);
             const borderTop = parseFloat(cardStyle.borderTopWidth);
@@ -194,7 +191,7 @@ function initEnvelope() {
             ];
             const textSegments = [...sourceNameElements, transitionDate].map(
                 (source, index) => {
-                    const targetStyle = getComputedStyle(textTargets[index]);
+                    const sourceStyle = getComputedStyle(source);
                     const segment = document.createElement("span");
                     segment.textContent = source.textContent;
                     Object.assign(segment.style, {
@@ -207,13 +204,13 @@ function initEnvelope() {
                         whiteSpace: "pre",
                         transformOrigin: "0 0",
                         color: sourceColors[index],
-                        fontFamily: targetStyle.fontFamily,
-                        fontSize: targetStyle.fontSize,
-                        fontWeight: targetStyle.fontWeight,
-                        fontStyle: targetStyle.fontStyle,
-                        lineHeight: targetStyle.lineHeight,
-                        letterSpacing: targetStyle.letterSpacing,
-                        textTransform: targetStyle.textTransform
+                        fontFamily: sourceStyle.fontFamily,
+                        fontSize: sourceStyle.fontSize,
+                        fontWeight: sourceStyle.fontWeight,
+                        fontStyle: sourceStyle.fontStyle,
+                        lineHeight: sourceStyle.lineHeight,
+                        letterSpacing: sourceStyle.letterSpacing,
+                        textTransform: sourceStyle.textTransform
                     });
                     return segment;
                 }
@@ -236,7 +233,6 @@ function initEnvelope() {
             }
 
             textSegments.forEach((segment, index) => {
-                const sourceRect = sourceRects[index];
                 const naturalRect = naturalTextRects[index];
                 const naturalGlyphRect = naturalGlyphRects[index];
 
@@ -248,15 +244,6 @@ function initEnvelope() {
                         (naturalGlyphRect.top - naturalRect.top)}px`
                     });
                 }
-
-                const scaleX = sourceRect.width / naturalGlyphRect.width;
-                const scaleY = sourceRect.height / naturalGlyphRect.height;
-                Object.assign(segment.style, {
-                    transform:
-                        index === 3
-                            ? `scale(${scaleY})`
-                            : `scale(${scaleX}, ${scaleY})`
-                });
             });
 
             const sourceTextRects = textSegments.map((segment, index) =>
@@ -309,17 +296,19 @@ function initEnvelope() {
                     (sourceRect.top - transitionPaperCenter.y) * paperScale;
                 const translateX = (targetRect.left - mappedLeft) / paperScale;
                 const translateY = (targetRect.top - mappedTop) / paperScale;
-                const scaleX = targetRect.width / (naturalRect.width * paperScale);
-                const scaleY = targetRect.height / (naturalRect.height * paperScale);
+                const scale = Math.min(
+                    targetRect.width / (naturalRect.width * paperScale),
+                    targetRect.height / (naturalRect.height * paperScale)
+                );
 
                 element.style.transformOrigin = "0 0";
                 return element.animate(
                     [
-                        { transform: element.style.transform },
+                        { transform: element.style.transform || "none" },
                         {
                             transform:
                                 `translate(${translateX}px, ${translateY}px) ` +
-                                `scale(${scaleX}, ${scaleY})`
+                                `scale(${scale})`
                         }
                     ],
                     timing
@@ -347,10 +336,6 @@ function initEnvelope() {
                     }
                 ],
                 timing
-            );
-            transitionMessage.animate(
-                [{ opacity: 1 }, { opacity: 0 }],
-                { duration: 180, easing: "ease-out", fill: "forwards" }
             );
 
             zoomAnimation.finished.then(() => {
