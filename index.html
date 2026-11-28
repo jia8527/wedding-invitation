@@ -174,17 +174,6 @@
                     </div>
                 </div>
 
-                <div id="attendingDetails" class="attending-details is-hidden">
-                    <div class="subsection-heading">
-                        <p class="eyebrow">Gosti</p>
-                        <h3>Da li neko dolazi sa vama?</h3>
-                    </div>
-                    <div id="guestsContainer" class="guests-container"></div>
-                    <button type="button" id="addGuestButton" class="button button-secondary add-guest-button">
-                        + Dodaj gosta
-                    </button>
-                </div>
-
                 <fieldset id="accommodationGroup" class="form-group is-hidden">
                     <legend>Da li vam je potreban smeštaj?</legend>
                     <div class="radio-group">
@@ -199,6 +188,17 @@
                     </div>
                 </fieldset>
 
+                <div id="attendingDetails" class="attending-details is-hidden">
+                    <div class="subsection-heading">
+                        <p class="eyebrow">Gosti</p>
+                        <h3>Da li neko dolazi sa vama?</h3>
+                    </div>
+                    <div id="guestsContainer" class="guests-container"></div>
+                    <button type="button" id="addGuestButton" class="button button-secondary add-guest-button">
+                        + Dodaj gosta
+                    </button>
+                </div>
+
                 <div class="form-group reveal">
                     <label for="note">
                         Napomena <span class="optional">(opciono)</span>
@@ -209,6 +209,7 @@
                 <button type="submit" class="button button-primary reveal">Pošalji potvrdu</button>
                 <p id="rsvpStatus" class="form-status" role="status" aria-live="polite"></p>
             </form>
+            <p id="rsvpConfirmation" class="rsvp-confirmation is-hidden" role="status" aria-live="polite"></p>
         </div>
     </section>
 </main>
@@ -216,7 +217,7 @@
 <footer class="site-footer">
     <div class="monogram">J &amp; A</div>
     <p>08 · 05 · 2027</p>
-    <p>♡ Vidimo se ♡</p>
+    <p>♥ Vidimo se ♥</p>
 </footer>
 
 <script type="module" src="./js/main.js"></script>

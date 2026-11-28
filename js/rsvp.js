@@ -31,6 +31,9 @@ const mainGuestDetails =
 const rsvpStatus =
     document.getElementById("rsvpStatus");
 
+const rsvpConfirmation =
+    document.getElementById("rsvpConfirmation");
+
 const accommodationGroup =
     document.getElementById("accommodationGroup");
 
@@ -1059,11 +1062,8 @@ form.addEventListener(
 
 function showSuccess() {
 
-    rsvpStatus.textContent =
-        "Hvala! Vaša potvrda je uspešno poslata.";
-
-    rsvpStatus.className =
-        "form-status success";
+    rsvpConfirmation.textContent =
+        "Hvala! Vaša potvrda je uspešno prosleđena.";
 
 
     form.reset();
@@ -1078,15 +1078,13 @@ function showSuccess() {
 
     hide(accommodationGroup);
 
+    hide(form);
 
-    window.scrollTo({
+    show(rsvpConfirmation);
 
-        top:
-            rsvpStatus.offsetTop - 150,
-
-        behavior:
-            "smooth"
-
+    rsvpConfirmation.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
     });
 
 }
